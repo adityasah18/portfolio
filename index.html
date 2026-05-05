@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | [Your Name]</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Instrument+Serif:italic@400&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --accent: #ff4d00; 
+    }
+
+    body { 
+      font-family: 'Plus Jakarta Sans', sans-serif; 
+      scroll-behavior: smooth;
+    }
+
+    .serif-italic { font-family: 'Instrument Serif', serif; }
+
+    
+    .blob-wrapper {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .blobs {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: space-around;
+    }
+
+    .blobs span {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      
+      border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      box-shadow: 0 0 60px rgba(255, 77, 0, 0.2);
+      animation: float-up linear infinite;
+      animation-duration: calc(100s / var(--speed));
+      opacity: 0.3;
+    }
+
+    @keyframes float-up {
+      0% { transform: translateY(110vh) rotate(0deg) scale(0.5); opacity: 0; }
+      20% { opacity: 0.3; }
+      80% { opacity: 0.3; }
+      100% { transform: translateY(-20vh) rotate(360deg) scale(1.5); opacity: 0; }
+    }
+
+    /* Glassmorphism Refined */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .glass-panel:hover {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-blur {
+      background: rgba(10, 10, 12, 0.8);
+      backdrop-filter: blur(8px);
+    }
+    .text-stroke {
+      -webkit-text-stroke: 1px rgba(255,255,255,0.2);
+      color: transparent;
+    }
+  </style>
+</head>
+<body class="bg-[#0a0a0c] text-white selection:bg-[#ff4d00]/30">
+
+  <!-- Nav -->
+  <nav class="fixed top-0 w-full z-50 nav-blur border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-8 py-5 flex justify-between items-center">
+      <a href="#" class="text-xl font-extrabold tracking-tighter italic">NAME<span class="text-[#ff4d00]">.</span></a>
+      <div class="hidden md:flex gap-10 text-xs uppercase tracking-widest font-semibold text-gray-400">
+        <a href="#work" class="hover:text-white transition">Selected Work</a>
+        <a href="#about" class="hover:text-white transition">About</a>
+        <a href="mailto:hello@yoursite.com" class="hover:text-[#ff4d00] transition italic font-serif text-lg lowercase">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="min-h-screen flex items-center relative overflow-hidden px-8">
+    <div class="blob-wrapper">
+      <div class="blobs">
+        <span style="--speed:15"></span>
+        <span style="--speed:22"></span>
+        <span style="--speed:10"></span>
+        <span style="--speed:18"></span>
+        <span style="--speed:12"></span>
+        <span style="--speed:25"></span>
+      </div>
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto w-full">
+      <div class="flex items-center gap-3 mb-8">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-[#ff4d00]"></span>
+        </span>
+        <span class="text-xs font-mono uppercase tracking-[0.3em] text-gray-500">Currently taking on new builds</span>
+      </div>
+
+      <h1 class="text-6xl md:text-8xl font-black tracking-tighter leading-[0.9]">
+        I craft <span class="text-stroke">digital</span> products <br>
+        that <span class="serif-italic text-[#ff4d00]">actually</span> perform.
+      </h1>
+
+      <p class="text-gray-400 text-lg md:text-2xl mt-10 max-w-2xl leading-relaxed font-light">
+        Hey, I'm <span class="text-white font-medium">[Your Name]</span>. I’m a developer focused on 
+        bridging the gap between creative design and technical performance. 
+      </p>
+
+      <div class="mt-12 flex flex-col sm:flex-row gap-6">
+        <a href="#work" class="px-10 py-4 bg-[#ff4d00] hover:bg-white hover:text-black rounded-full font-bold transition-all duration-300 text-center">
+          See my projects
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section id="work" class="py-32 px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-20">
+        <h2 class="text-sm font-mono text-[#ff4d00] uppercase tracking-[0.4em] mb-4">Selected Work</h2>
+        <p class="text-4xl font-bold">Featured Projects</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+        
+    
+        <div class="md:col-span-8 group cursor-pointer">
+          <div class="glass-panel rounded-[2rem] overflow-hidden">
+            <div class="h-[400px] md:h-[600px] overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80" alt="Work" class="w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-80">
+            </div>
+            <div class="p-10 flex justify-between items-end">
+              <div>
+                <p class="text-xs font-mono text-gray-500 uppercase mb-2">Web Application / UI / 2026</p>
+                <h3 class="text-3xl font-bold italic serif-italic">System Architecture Alpha</h3>
+              </div>
+              <div class="h-12 w-12 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-[#ff4d00] group-hover:border-[#ff4d00] transition">
+                →
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Small Side Project -->
+        <div class="md:col-span-4 group cursor-pointer">
+          <div class="glass-panel rounded-[2rem] overflow-hidden h-full">
+            <div class="h-[300px] md:h-[400px] overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80" alt="Work" class="w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-70">
+            </div>
+            <div class="p-10">
+              <p class="text-xs font-mono text-gray-500 uppercase mb-2">C++ / Backend</p>
+              <h3 class="text-2xl font-bold">Data Engine X</h3>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="py-24 bg-white/[0.02] border-y border-white/5">
+    <div class="max-w-7xl mx-auto px-8 grid grid-cols-2 md:grid-cols-4 gap-12">
+      <div class="flex flex-col">
+        <span class="text-5xl font-bold mb-2">05</span>
+        <span class="text-xs font-mono text-gray-500 uppercase tracking-widest">Years Experience</span>
+      </div>
+      <div class="flex flex-col">
+        <span class="text-5xl font-bold mb-2">42</span>
+        <span class="text-xs font-mono text-gray-500 uppercase tracking-widest">Git Repos</span>
+      </div>
+      <div class="flex flex-col">
+        <span class="text-5xl font-bold mb-2 text-[#ff4d00]">12</span>
+        <span class="text-xs font-mono text-gray-500 uppercase tracking-widest">Happy Partners</span>
+      </div>
+      <div class="flex flex-col">
+        <span class="text-5xl font-bold mb-2 italic serif-italic">Fast</span>
+        <span class="text-xs font-mono text-gray-500 uppercase tracking-widest">Code Quality</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="py-40 px-8 text-center" id="contact">
+    <div class="max-w-4xl mx-auto">
+      <p class="serif-italic text-4xl mb-6">Need a hand with your next build?</p>
+      <a href="mailto:[Your-Email]" class="text-4xl md:text-7xl font-black hover:text-[#ff4d00] transition duration-500 break-all underline decoration-1 underline-offset-8">
+        hello@yoursite.com
+      </a>
+    </div>
+  </section>
+
+  <footer class="py-12 px-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-gray-600 text-sm gap-6">
+    <p>&copy; 2026 [Your Name]. Built manually with Code & Coffee.</p>
+    <div class="flex gap-8 font-mono uppercase text-[10px] tracking-[0.2em]">
+      <a href="#" class="hover:text-white transition">Github</a>
+      <a href="#" class="hover:text-white transition">LinkedIn</a>
+      <a href="#" class="hover:text-white transition">Twitter</a>
+    </div>
+  </footer>
+
+</body>
+</html>
